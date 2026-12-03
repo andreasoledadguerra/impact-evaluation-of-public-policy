@@ -33,7 +33,7 @@ Tres fuentes, unidas en `preprocessing.py` (`ProcessedDataframe.concatenate_df`)
 
 | Fuente | Qué se sabe desde el código | Método de unión |
 |---|---|---|
-| `ficha_inscriptos.xlsx` | Una fila por inscripto; la fuente exacta de `etapa_inscripcion`, `state`, `fecha_de_nacimiento` y `fecha_carga` no está documentada en el código | — |
+| `ficha_inscriptos.xlsx` | Se concatenan por posición con `formulario_curso`; la fuente exacta de `etapa_inscripcion`, `state`, `fecha_de_nacimiento` y `fecha_carga` no está documentada en el código | — |
 | `formularios_curso.xlsx` | Según `constants.py`, de acá salen las variables de análisis salvo `conurbano_interior` | Concatenación posicional (`axis=1`) con `ficha_inscriptos` |
 | `base_municipios.xlsx` | Según `constants.py`, de acá sale `conurbano_interior` | `merge` por clave `municipio` |
 
@@ -55,7 +55,7 @@ Tres fuentes, unidas en `preprocessing.py` (`ProcessedDataframe.concatenate_df`)
 | **Binaria** | `escenario_vulnerabilidad_social`, `paredes_ext_revocadas` | proporción *p* | var ≈ p(1-p) (consistencia Bernoulli, rtol 1e-5) |
 | **Categórica** | `sexo_dni`, `relacion_de_parentezco_con_jefe_del_hogar`, `conurbano_interior` | proporciones por categoría + residual "otros" | Σ proporciones ≈ 1.0 (atol 1e-5) |
 
-Tres observaciones metodológicas sobre esta clasificación, no bugs sino decisiones de diseño con costo estadístico a tener presente:
+Tres observaciones metodológicas sobre esta clasificación: decisiones de diseño con costo estadístico a tener presente:
 
 - **Dos de las tres variables categóricas son, en los hechos, binarias.** `relacion_de_parentezco_con_jefe_del_hogar` solo declara la categoría `"Soy jefa(e)"` (el resto cae en "otros"), y `conurbano_interior` solo declara `"Conurbano"` (el resto, presumiblemente "Interior", cae en "otros"). Tratarlas como categóricas en vez de binarias las excluye de la validación de consistencia Bernoulli que sí tienen `escenario_vulnerabilidad_social`/`paredes_ext_revocadas`, y las expone al mismo problema de estabilidad del punto siguiente sin esa red de seguridad adicional.
 
@@ -105,7 +105,7 @@ Un coeficiente cercano a 1 indica alta representatividad; puede ser negativo si 
 - **Sobre la SRS** (una evaluación puntual, antes del bootstrap).
 - **Sobre cada réplica bootstrap** (`evaluate_replica`), resumida después con el mismo esquema de percentiles/IC que el resto del pipeline (`summarize_bootstrap_replicas`).
 
-En ambos casos el pipeline registra una advertencia si encuentra coeficientes negativos, pero no interrumpe la ejecución — es un diagnóstico, no un gate.
+En ambos casos el pipeline registra una advertencia si encuentra coeficientes negativos, pero no interrumpe la ejecución.
 
 ---
 
@@ -177,7 +177,7 @@ Por corrida, en `data/final/`:
 
 Resumen consolidado de lo señalado en las secciones anteriores, para que quede en un solo lugar:
 
-1. **Identificación causal no verificada.** El diseño control/tratamiento depende de que el estado de adjudicación no esté correlacionado con no-observables relevantes (sección 2) — supuesto, no testeado por este pipeline.
+1.**Integridad del sorteo no verificada.** La validez de la comparación control/tratamiento descansa en que el sorteo se haya aplicado como se describe en la sección 2 (el SMD de la sección 9 solo permite revisar el balance resultante).
 2. **Sesgo de selección en las muestras "mejores".** `best_control_sample`/`best_treatment_sample` están optimizadas por diseño para parecerse a la población; uso exclusivamente descriptivo (sección 10).
 3. **Inestabilidad del coeficiente de representatividad cerca de media poblacional ≈ 0** — afecta más a variables categóricas/binarias de baja prevalencia (sección 4).
 4. **Clasificación binaria-como-categórica** en dos de tres variables de `CAT_CONDITIONS`, sin la validación de consistencia Bernoulli que sí tienen las binarias explícitas (sección 4).
@@ -185,7 +185,7 @@ Resumen consolidado de lo señalado en las secciones anteriores, para que quede 
 6. **Dependencia de la calidad de `municipio` como clave de texto libre** — mitigada con normalización y chequeo de unicidad, pero la cobertura real de `base_municipios.xlsx` frente a los municipios presentes en los datos no está garantizada por el código (sección 3).
 7. **El bootstrap es condicional a la SRS ya extraída** — no reestima el error de muestreo de la extracción original de la SRS (sección 6).
 
-Ninguno de estos puntos es, individualmente, motivo para descartar el pipeline — son supuestos y decisiones de diseño que cualquier uso de sus resultados con fines de investigación o de política pública debería tener explícitos, no implícitos.
+Ninguno de estos puntos es, individualmente, motivo para descartar el pipeline — son supuestos y decisiones de diseño que cualquier uso de sus resultados con fines de investigación o de política pública debería tener explícitos.
 
 ---
 
