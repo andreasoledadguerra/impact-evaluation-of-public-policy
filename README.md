@@ -4,6 +4,7 @@ A modular Python pipeline for evaluating the causal impact of public policy inte
 
 > Although built around a public policy campaign, **the methodology is fully transferable** to commercial settings: A/B testing, customer segmentation, product intervention analysis, and more.
 
+Scope. `main.py`covers data preparation, group assignment, sampling, bootstrap resampling, and the quiality diagnostics (representativeness and covariate balance) that precede  an effect analysis. It does not estimate treatment effects. See Methodological notes and the full methodology report(English-Español).
 ---
 
 ## Project Structure
@@ -11,7 +12,7 @@ A modular Python pipeline for evaluating the causal impact of public policy inte
 ```
 IMPACT-EVALUATION-OF-PUBLIC-POLICY/
 │
-├──main.py                     # Pipelin entry point (stages 1-9)
+├──main.py                     # Pipeline entry point (stages 0-9)
 ├── config.py                  # Centralized paths (raw sources, final outputs)
 ├── constants.py               # Domain contants (column names, thresholds, sample size)
 ├── experiment.py              # Experiment orchestration ------------x
@@ -61,6 +62,20 @@ IMPACT-EVALUATION-OF-PUBLIC-POLICY/
 ├── README.md
 └── requirements.txt
 ```
+### Input data
+
+`config.py`expects three Excel files in data/raw :
+
+| File | Used for |
+|---|---|
+| `ficha_inscriptos.xlsx`  | Registration records |
+| `formularios_curso.xlsx` | Questionnaire data; source of the analysis variables except    `conurbano_interior` (see `constants.py`)
+|`base_municipios.xlsx`| Municipality reference table; source of  `conurbano_interior` 
+
+
+How they are combine (`src/preprocessing.py`):
+1. `ficha_inscriptos`and `formularios_curso`have no shared ID, so they are concatenated *by row position*. This assumes row i in both files is the same alignement itself.
+2. The result is merged with `base_municipio` , plus every column declared in `constants.py`-Age(`edad`), not read.
 
 ## Pipeline orchestration entry point - main.py
 
