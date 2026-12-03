@@ -10,7 +10,7 @@ def randomization(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     It is grouped under “Processing” if ‘request_approved’ is true, and under “Control” otherwise
     """
-    df['grupo'] = np.where(df['state'] == 'solicitud_adjudicada','Tratamiento', 'Control')
+    df['grupo'] = np.where(df['state'] == 'solicitud_adjudicada', 'Control','Tratamiento')
 
     grupo_control = (df['grupo']) == 'Control' # es una serie que devuelve booleanos
     grupo_tratamiento = (df['grupo']) == 'Tratamiento' # idem
