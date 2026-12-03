@@ -168,6 +168,17 @@ pip install -r requirements.txt
 
 ---
 
+## Usage 
+1. Place the three source files in data/raw (see Input data).
+2. Run from the project root (import suhas `from config import...` and `from src..`assume it):
+
+```bash
+
+python main.py
+```
+
+Configuration lives in `constants.py` (`RANDOM_STATE`, `SAMPLE_SIZE`, and the variable taxonomy) and `config.py`(paths). The number of bootstrap replicas is the `n_bootstrap`argument of `BootstrapExperiment` (default 10000; a warning is logged below 1000).
+
 ## Requirements
 
 ```
