@@ -8,18 +8,22 @@
 
 Este documento describe la metodología estadística implementada en el pipeline de evaluación de impacto (`main.py` y los módulos que orquesta), pensado como referencia para quien necesite evaluar, reproducir o extender el análisis. Cubre, en el orden en que el código las ejecuta: el linaje de los datos, la asignación a grupos, el muestreo, el remuestreo bootstrap, los chequeos de representatividad y balance, y los artefactos que el pipeline produce.
 
-El pipeline evalúa el impacto de una política pública mediante un diseño cuasi-experimental de dos grupos (control/tratamiento), usando remuestreo bootstrap para caracterizar la variabilidad muestral y validar la representatividad y el balance de las muestras frente a la población de origen. No estima, en esta etapa, el efecto causal del tratamiento en sí — es un pipeline de preparación, muestreo y diagnóstico de calidad muestral; la estimación del efecto es un análisis posterior, separado.
+El pipeline prepara la evaluación de impacto de una política pública a partir de dos grupos (control/tratamiento), usando remuestreo bootstrap para caracterizar la variabilidad muestral y validar la representatividad y el balance de las muestras frente a la población de origen. No estima el efecto causal del tratamiento — es un pipeline de preparación, muestreo y diagnóstico de calidad muestral; la estimación del efecto es un análisis posterior, separado. El diseño es aleatorizado: el crédito se asignó por sorteo entre aspirantes elegibles (sección 2).
 
 ---
 
 ## 2. Diseño del estudio
 
+El beneficio evaluado es un crédito. Entre los aspirantes elegibles, quienes lo recibieron fueron seleccionados mediante un *sorteo realizado por la Lotería de la Provincia de Buenos Aires*; los elegibles que no resultaron sorteados no lo recibieron por razones presupuestarias (cupos insuficientes frente a la demanda). Como la asignación se decidió por sorteo, el diseño es *aleatorizado* : en expectativa,  los grupos son comparables en sus caracterñisticas observables y no observables (no es posible observar, en una misma persona, qué habría ocurrido con y sin el beneficio).
+
 La asignación a grupos surge del estado administrativo de cada solicitud (`randomization.py`):
 
-- **Tratamiento**: `state == "solicitud_adjudicada"` — la solicitud fue adjudicada.
-- **Control**: cualquier otro estado que haya pasado el filtro de elegibilidad (en la práctica, `"solicitud_elegible_rechazadas_por_excedente"` — elegible pero rechazada por exceso de demanda sobre cupos disponibles).
+- **Control**: `state == "solicitud_adjudicada"` — aspirantes que recibieron el crédito.
+- **Tratamiento**: `state == "solicitud_elegible_rechazadas_por_excedente"` - aspirantes elegibles que no lo recibieron por razones presupuestarias. 
 
-**Lo que el código fija y lo que no.** El código define los grupos a partir de ese estado administrativo; no registra *cómo* se decidió qué solicitudes se adjudicaron. Ese mecanismo (por ejemplo, un sorteo entre solicitantes elegibles, u otra regla) es lo que determina el tipo de diseño y qué supuesto de identificación hay que defender, y debe documentarse por fuera del código. Si la adjudicación fue por sorteo entre elegibles, la asignación es aleatoria por diseño y el supuesto central es la integridad del sorteo; si siguió otra regla, el diseño es cuasi-experimental y la comparación depende de que "adjudicada" vs. "rechazada por excedente" no esté asociado a no-observables que afecten el resultado de interés. En ambos casos es un supuesto que este pipeline no testea (no es su función) y que cualquier lectura de sus resultados debe tener presente.
+**Nota de interpretación.** Con este etiquetado, "tratamiento" es el grupo que no recibió el crédito- El contraste tratamiento- control (en el SMD de la sección 9 y en cuaquier estimación de efecto posterior)corresponde, por lo tanto, a no recibir el crédito frente a recibirlo; su signo es el opuesto al del efecto de recibirlo.
+
+**Qué asume el pipeline.** La validez de la comparación descansa en la integridad del sorteo y en que el campo `state` refleje fielmente su resultado. Ambas cosas ocurren por encima del código y este pipeline no las teste; lo que sí permite es revisar empíricamente el balance resultante (sección 9).
 
 ---
 
