@@ -112,11 +112,10 @@ Group assignment: contro = state == "solicitud_adjudicada"(applicants who receiv
 |---|---|
 | Simple Random Sampling (SRS) | Draw representative samples from each group |
 | Mean & Standard Deviation | Descriptive statistics per variable |
-| Standardized Mean Difference (SMD) | Balance check between control and treatment |
 | Proportions by category | Distribution of categorical variables per group |
 | Representativeness coefficient| 1 - relative error of the samplemean/proportin vs. the population |
 | Bootstrap resampling | Variability of every statistic across n_bootstrap replicas (default 10000); percentile confidence intervals |
-| Standardized Mean Difference (SMD) | Balancecheck between control and treatment |
+| Standardized Mean Difference (SMD) | Balance check between control and treatment |
 | Replica traceability | Seed and scores per replica, so anyreplica (including the selected one) can be regenerated |
 
 
@@ -140,7 +139,7 @@ SMD = (mean_treatment - mean_control) / pooled SD, with the pooled SD defines as
 
 - **No effect estimation.** The pipeline prepares and diagnoses samples, estimating the tratment effect is a separate, downstreram analysis.
 
-- **Assignment mechanism.** The code defines groups from the application stae; how applications were adjudicatedis not encoded in it and determines which identification assumption applies. Documentit alongside any result.
+- **Assignment mechanism.** The credit was assigned by a random drar run by the Lotería de la Provincia de BUenos Aires among eligible applicants. Te pipeline does not test the integrity of the draw; the SMD (stage 7) only checks the resulting balance. Note that, under the labeling above, the treatment - control contrast corresponds to not receiving the credit relative to receiving it.
 
 - **Representativeness coefficient** can be unstable when the population mean is close to 0 (typicalfor low-prevalence binary/categorical variables).
 
@@ -148,7 +147,7 @@ SMD = (mean_treatment - mean_control) / pooled SD, with the pooled SD defines as
 
 - **Skewed variables.** Continuous variables such as ingreso_anual_hogar are summarized with mean/SD, which is sensitive to heavy tails.
 
-Details and the full list of limitations: docs/methodological_report_pipeline.md
+Details and the full list of limitations: docs/methodological_report_pipeline.md (English), docs/informe_metodologico_pipeline.md(Español).
 
 
 ## Setup
