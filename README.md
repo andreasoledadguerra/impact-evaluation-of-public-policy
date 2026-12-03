@@ -180,6 +180,7 @@ python main.py
 Configuration lives in `constants.py` (`RANDOM_STATE`, `SAMPLE_SIZE`, and the variable taxonomy) and `config.py`(paths). The number of bootstrap replicas is the `n_bootstrap`argument of `BootstrapExperiment` (default 10000; a warning is logged below 1000).
 
 ## Requirements
+Python 3.10 or newer (the code uses X | Y type unions) and Pydantic v2 (`model_validator`, `computed_field`).
 
 ```
 pandas
@@ -189,7 +190,7 @@ matplotlib
 seaborn
 openpyxl
 pyarrow
-dateutil
+python-dateutil
 ```
 
 ## License
