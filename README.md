@@ -80,7 +80,7 @@ How they are combine (`src/preprocessing.py`):
 ## Pipeline orchestration entry point - main.py
 
 Workflow:
-    0. Preprocessing: oad the thre sources, merge, filter (registration stage 1, adjudicated or elegible-but-rejected-for-surplus application),compute age
+    0. Preprocessing: load the three sources, merge, filter (registration stage 1, solicitud adjudicado o solicitud elegible rechazadas por excedente ),compute age
     1. Statistical summary of the population
     2. Group assignment (control / treatment) + simple random sampling (SRS) of SAMPLE_SIZE per group
     3. Descriptive statistics of the SRS samples
@@ -94,9 +94,19 @@ Workflow:
 
 ---
 
-Group assignment: treatment = state == "solicitud_adjudicada"; control = the remaining applications that passed the filter.
+Group assignment: contro = state == "solicitud_adjudicada"(applicants who received the credit); treatment = state == "solicitud_elegible_rechazadas_por excedente" (eligible applicants who did not receive it for budgetary reasons).
+
+# Outputs
+
+| Directory (`data/final`) | Content        | Cleared before each run | 
+|---|---|
+|`tables/` | `bootstrap_summary_control.xlsx`, `bootstrap_summary_treatment.xlsx`, `repr_bootstrap.xlsx`, `smd_summary.xlsx`, `media_round.xlsx`, `best_control_sample.parquet`, `best_treatment_sample.parquet` |  Yes |
+|`distributions/` | One `.png` per variable (KDE for cntinuous, bars for binary/categorical) | Yes|
+| `traceability/` | `bootstrap_traceability_<run_id>.json`, `traceability_summary_<run_id>.xlsx` | No - history accumulates, one pair per run |
+
 
 ## Statistical Methods
+
 
 | Method | Purpose |
 |---|---|
