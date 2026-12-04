@@ -191,11 +191,11 @@ None of these points is, on its own, a reason to discard the pipeline — they a
 
 ---
 
-## 15. Apéndice: reproducibilidad
-
-- **Semilla**: `RANDOM_STATE` (`constants.py`) fija la SRS inicial; `numpy.random.SeedSequence` deriva una semilla hija por réplica bootstrap, registrada individualmente en `traceability/`.
-- **Estructura de paquetes**: `bootstrap/` (experimento, resultados, trazabilidad, registro de columnas, modelos Pydantic), `representativity/` (representatividad, SMD), `src/` (preprocesamiento, aleatorización, resumen por grupo, utilidades), `visualizations/` (gráficos).
-- **Punto de entrada**: `main.py`, función `main()`, sin argumentos de línea de comandos — la configuración vive en `constants.py` (qué variables) y `config.py` (rutas de datos).
-- **Dependencias**: pandas, numpy, pydantic, matplotlib, seaborn, openpyxl, pyarrow, python-dateutil.
-
-Este informe fue validado ejecutando el pipeline real de punta a punta (`main()` completo, sin parches) contra datos sintéticos que preservan la estructura de columnas y el linaje de fuentes descrito en la sección 3, incluidos los casos límite de la unión con `base_municipios` (filas desalineadas, clave sin normalizar, clave duplicada) y los dos caminos de balance SMD (aceptable y desequilibrado).
+## 15. Appendix: reproducibility
+ 
+- **Seed**: `RANDOM_STATE` (`constants.py`) fixes the initial SRS; `numpy.random.SeedSequence` derives one child seed per bootstrap replica, recorded individually in `traceability/`.
+- **Package structure**: `bootstrap/` (experiment, results, traceability, column registry, Pydantic models), `representativity/` (representativeness, SMD), `src/` (preprocessing, randomization, group summary, utilities), `visualizations/` (plots).
+- **Entry point**: `main.py`, function `main()`, no command-line arguments — configuration lives in `constants.py` (which variables) and `config.py` (data paths).
+- **Dependencies**: pandas, numpy, pydantic, matplotlib, seaborn, openpyxl, pyarrow, python-dateutil.
+ 
+Validation performed: the pipeline (full `main()`) was run end to end against synthetic data that preserves the column structure and the source lineage described in section 3, with a reduced number of bootstrap replicas (50) for computation time. The edge cases of the `base_municipios` merge (misaligned rows, unnormalized key, duplicated key) were tested separately, and the SMD balance labels were tested on `SMDCalculator` with purpose-built statistics (including a strong imbalance). This verifies that the code works; it does not establish the statistical validity of any result on real data.
