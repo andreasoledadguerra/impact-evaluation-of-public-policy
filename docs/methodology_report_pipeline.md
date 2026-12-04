@@ -156,9 +156,9 @@ The traceability artifacts are saved with a run timestamp (`run_id`) in a direct
 
 ---
 
-## 12. Visualizaciones
-
-`GroupComparisonPlotter` (`visualizations/group_comparison.py`) genera, por variable: un KDE superpuesto (Población/Control/Tratamiento) para continuas, o un gráfico de barras de proporciones para binarias/categóricas. Cada gráfico incluye el pie de página de advertencia mencionado en la sección 10.
+## 12.Visualizations
+ 
+`GroupComparisonPlotter` (`visualizations/group_comparison.py`) generates, per variable: an overlaid KDE (Population/Control/Treatment) for continuous variables, or a bar chart of proportions for binary/categorical variables. Every plot includes the warning footer mentioned in section 10.
 
 ---
 
