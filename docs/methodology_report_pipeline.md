@@ -145,14 +145,14 @@ Additionally, and for diagnostic purposes only, the pipeline also identifies whi
 
 ---
 
-## 11. Trazabilidad y reproducibilidad
-
-`BootstrapTraceability` (`bootstrap/traceability.py`) registra, por réplica: la semilla que la generó y sus estadísticos de representatividad (por variable y agregado). Esto permite dos cosas sin tener que guardar las `n_bootstrap` réplicas completas en memoria o disco:
-
-- **Regenerar cualquier réplica puntual** a partir de su semilla (`regenerate_indexes`), incluida la ganadora, para auditoría posterior.
-- **Reportar qué réplica ganó y por qué** (`to_summary_df`) — con dos métricas separadas y no intercambiables: el coeficiente de representatividad crudo (que es el criterio real solo en las filas por variable) y el score de selección basado en percentil (que es el criterio real solo en la fila agregada). No se promedian coeficientes de variables de distinto tipo/escala para el agregado — el mismo problema que motivó usar percentiles como criterio de selección en primer lugar.
-
-Los artefactos de trazabilidad se guardan con timestamp de corrida (`run_id`) en un directorio que **no se limpia entre corridas** (a diferencia de las tablas de resultados), para que el historial de corridas se acumule en vez de perderse.
+## 11. Traceability and reproducibility
+ 
+`BootstrapTraceability` (`bootstrap/traceability.py`) records, per replica: the seed that generated it and its representativeness statistics (per variable and aggregate). This enables two things without having to keep all `n_bootstrap` replicas in memory or on disk:
+ 
+- **Regenerating any specific replica** from its seed (`regenerate_indexes`), the winning one included, for later auditing.
+- **Reporting which replica won and why** (`to_summary_df`) — with two separate, non-interchangeable metrics: the raw representativeness coefficient (which is the actual criterion only in the per-variable rows) and the percentile-based selection score (which is the actual criterion only in the aggregate row). Coefficients of variables of different type/scale are not averaged for the aggregate — the same problem that motivated using percentiles as the selection criterion in the first place.
+ 
+The traceability artifacts are saved with a run timestamp (`run_id`) in a directory that is **not cleared between runs** (unlike the results tables), so that run history accumulates instead of being lost.
 
 ---
 
