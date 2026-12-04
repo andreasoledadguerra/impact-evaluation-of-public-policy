@@ -47,21 +47,21 @@ Three sources combined in `preprocessing.py` (`ProcessedDataframe.concatenate_df
 
 ## 4. Taxonomía de variables
 
-`constants.py` clasifica cada variable en uno de tres tipos, con implicancias estadísticas distintas para cada uno (`bootstrap/models.py`, `column_registry.py`):
+`constants.py` classifies each variable into one of three types, each with different statistical implications (`bootstrap/models.py`, `column_registry.py`):
 
-| Tipo | Variables | Estadístico | Validación |
+| Type  | Variables | Statistic | Validation |
 |---|---|---|---|
-| **Continua** | `ingreso_anual_hogar`, `edad`, `personas_por_ambiente` | media, desvío, varianza (ddof=1) | var ≈ std² (rtol 1e-5) |
-| **Binaria** | `escenario_vulnerabilidad_social`, `paredes_ext_revocadas` | proporción *p* | var ≈ p(1-p) (consistencia Bernoulli, rtol 1e-5) |
-| **Categórica** | `sexo_dni`, `relacion_de_parentezco_con_jefe_del_hogar`, `conurbano_interior` | proporciones por categoría + residual "otros" | Σ proporciones ≈ 1.0 (atol 1e-5) |
+| **Continuous** | `ingreso_anual_hogar`, `edad`, `personas_por_ambiente` | mean, standard deviation, variance (ddof=1) | var ≈ std² (rtol 1e-5) |
+| **Binary** | `escenario_vulnerabilidad_social`, `paredes_ext_revocadas` | proportion *p* | var ≈ p(1-p) (Bernoulli consistency, rtol 1e-5) |
+| **Categorical** | `sexo_dni`, `relacion_de_parentezco_con_jefe_del_hogar`, `conurbano_interior` | proportions per category + residual "otros" (others) | Σ proportions ≈ 1.0 (atol 1e-5) |
 
-Tres observaciones metodológicas sobre esta clasificación, no bugs sino decisiones de diseño con costo estadístico a tener presente:
+Three methodological observations on this classification — not bugs, but design decisions with a statistical cost to keep in mind:
 
-- **Dos de las tres variables categóricas son, en los hechos, binarias.** `relacion_de_parentezco_con_jefe_del_hogar` solo declara la categoría `"Soy jefa(e)"` (el resto cae en "otros"), y `conurbano_interior` solo declara `"Conurbano"` (el resto, presumiblemente "Interior", cae en "otros"). Tratarlas como categóricas en vez de binarias las excluye de la validación de consistencia Bernoulli que sí tienen `escenario_vulnerabilidad_social`/`paredes_ext_revocadas`, y las expone al mismo problema de estabilidad del punto siguiente sin esa red de seguridad adicional.
+- **Two of the three categorical variables are binary** `relacion_de_parentezco_con_jefe_del_hogar` sdeclares only the category`"Soy jefa(e)"` (the rest falls into "otros"), and `conurbano_interior` declares only `"Conurbano"` (the rest, presumably "Interior", falls into  "otros"). Treating them as categorical instead of binary excludes them from the Bernoulli consistency validation that `escenario_vulnerabilidad_social`/`paredes_ext_revocadas`do have, and exposes them to the stability problem described in the next point without that additional safety net.
 
-- **El coeficiente de representatividad (`1 - error_relativo`) es inestable cuando la media poblacional está cerca de 0.** Un error absoluto pequeño produce un error relativo grande cuando se lo divide por una media chica — un riesgo real para variables categóricas/binarias de baja prevalencia. El pipeline no filtra ni transforma para mitigar esto; lo hereda tal cual en cualquier variable de prevalencia baja.
+- **The representativeness coefficient(`1 - error_relativo`).is unstable when the population mean is close to 0.** A small absolute error produces a large relative error when divided by a small mean — a real risk for low-prevalence categorical/binary variables. The pipeline neither filters nor transforms to mitigate this; it inherits it as is for any low-prevalence variable.
 
-- **`ingreso_anual_hogar` es, típicamente, una variable de cola pesada.** Resumirla con media/desvío estándar/CV crudos (como hace el pipeline, igual que con cualquier otra continua) es sensible a esa asimetría — una práctica común en la literatura de ingresos/hogares es trabajar en escala logarítmica, o reportar mediana/rango intercuartílico en paralelo. El pipeline no lo hace; queda como recomendación para quien interprete `ingreso_anual_hogar` específicamente.
+- **`ingreso_anual_hogar` is typically a heavy-tailed variable.** Summarizing it with raw mean/standard deviation/CV (as the pipeline does, like any other continuous variable) is sensitive to that skewness — a common practice in the income/household literature is to work on a logarithmic scale, or to report the median/interquartile range alongside. The pipeline does not do this; it remains a recommendation for anyone interpreting`ingreso_anual_hogar` specifically.
 
 ---
 
