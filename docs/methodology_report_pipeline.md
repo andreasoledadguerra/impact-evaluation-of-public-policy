@@ -74,11 +74,11 @@ Three methodological observations on this classification — not bugs, but desig
 3. **`calculate_age()`** — derives `edad` from `fecha_de_nacimiento` and `fecha_carga` (`dateutil.relativedelta`, in completed years). Unparseable dates (`errors="coerce"`) yield `NA`
 ---
 
-## 6. Muestreo aleatorio simple (SRS) inicial
-
-`randomization.py` extrae una muestra aleatoria simple de tamaño fijo (`SAMPLE_SIZE`, `constants.py`) de cada grupo, sin reemplazo, con semilla fija (`RANDOM_STATE`). Esta SRS (`srs_c`, `srs_t`) es la base sobre la que corre todo lo que sigue — bootstrap incluido. El bootstrap remuestrea *esta* muestra fija, no vuelve a tomar muestras de la población en cada réplica; es una fuente de varianza muestral **condicional a la SRS ya extraída**, no una re-estimación independiente del error de muestreo original de la SRS.
-
-Sobre esta SRS, `SampleAnalysis`/`GroupSummary` calculan estadística descriptiva estándar (media/desvío, proporciones por condición), y `RepresentativenessCalculator` evalúa su representatividad frente a la población completa (sección 8).
+## 6.  Initial simple random sampling (SRS)
+ 
+`randomization.py` draws a fixed-size simple random sample (`SAMPLE_SIZE`, `constants.py`) from each group, without replacement and with a fixed seed (`RANDOM_STATE`). This SRS (`srs_c`, `srs_t`) is the basis for everything that follows — bootstrap included. The bootstrap resamples *this* fixed sample; it does not draw new samples from the population at each replica. It is a source of sampling variance **conditional on the SRS already drawn**, not an independent re-estimation of the original sampling error of the SRS.
+ 
+On this SRS, `SampleAnalysis`/`GroupSummary` compute standard descriptive statistics (mean/standard deviation, proportions per condition), and `RepresentativenessCalculator` evaluates its representativeness against the full population (section 8).
 
 ---
 
