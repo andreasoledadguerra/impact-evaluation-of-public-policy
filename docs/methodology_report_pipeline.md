@@ -14,12 +14,16 @@ The pipeline prepares the impact evaluation of a public policy from two groups(c
 
 ## 2. Study design
 
+The benefit being evaluated is a credit. Among eligible applicants, those who received it were selected through a random draw run by the Lotería de la Provincia de Buenos Aires, eligible applicants who were not drawn did not receive it for budgetary reasons (not enough slots for the demand). Becasue assignment was decided by a random draw, the design is randomized: in expectation, the groups are comparable in their observable and unobservable characteristics, whic is what makes it possible to build the counterfactual scenario (itt is not possible to observe, in the same person,what would have happende with and without the benefit).
+
 Group assignment comes from the administrative state of each application (`randomization.py`):
 
-- **Treatment**: `state == "solicitud_adjudicada"` — the application was adjudicated.
-- **Control**: anyother state that passed the eligibility filter(in practice, `"solicitud_elegible_rechazadas_por_excedente"` — elegible but rejected because demand exceeed the available slots).
+- **Control**: `state == "solicitud_adjudicada"` — applicants who received the credit..
+- **Treatment**: `state == "solicitud_elegible_rechazadas_por_excedente"` — eligible applicants who did not receive it for budgetary reasons.
 
-**What the code fixes and what it does not.** The code defines the groups from that administrative state; it does not record how it was decided which applications were adjudicated. Tha mechanism determines the type of design and which identification assumption must be defended, and it must be documented outside the code. 
+**Note on interpretation.** Under this labeling, "treatment" is the group that did not receive the credit. The treatment - control contrast (in the SMD of section 9 and in any later effect estimate) therefore corresponds to not receiving the credit relative to receiving it; its sign is the opposite of the effect of receiving it.
+
+**What the pipeline assumes.** The validity of the comparison rests on the integrity of the draw and on the `state`field faithfully reflecting its outcome. Both happen upstream of the code and this pipeline does not test them; whta it does allow is an empirical check of the resulting balance (section 9).
 
 ---
 
