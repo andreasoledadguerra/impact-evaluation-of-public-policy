@@ -41,7 +41,7 @@ Three sources combined in `preprocessing.py` (`ProcessedDataframe.concatenate_df
 
 1. **`ficha_inscriptos` and`formularios_curso` donot share an ID column.** The combination is positional: row *i* of one file is assumed to be the same person as row *i* of the other.  (`len(df_2) == len(df_3)`, verificado antes del concat); si no coinciden, el pipeline se detiene en vez de producir un dataset desalineado en silencio.
 
-2. **La unión con `base_municipios` depende de la calidad de la clave `municipio` como texto libre.** Antes de mergear, la clave se normaliza (recorte de espacios, minúsculas) en ambos lados, y se verifica que sea única en `base_municipios` — una clave duplicada ahí multiplicaría personas en el dataset final, y una clave no normalizada dejaría `conurbano_interior` en `NaN` para cualquier variación de escritura del nombre del municipio. Ambos chequeos fallan de forma explícita (`ValueError`) en vez de producir un dataset corrupto sin avisar.
+2. **The merge with `base_municipios` depends on the quality of `municipio` as a free text key.**  Before merging, the key is normalized (whitespace trimmed, case folded) on both sides, and it is checked to be unique in `base_municipios` — a duplicated key there would multiply people in the final dataset, and an unnormalized key would leave `conurbano_interior` as `NaN` for anyspelling variation of the municipality name. Both checks fail explicitly (`ValueError`) instead of producing a corrupted dataset without warning.
 
 ---
 
