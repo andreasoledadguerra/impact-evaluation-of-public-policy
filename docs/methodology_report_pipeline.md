@@ -108,28 +108,30 @@ In both cases the pipeline logs a warning if it finds negative coefficients, but
 
 ---
 
-## 9. Diferencia de medias estandarizada (SMD)
-
-Complementa la representatividad (muestra vs. población) con el **balance entre grupos** (control vs. tratamiento) — la pregunta relevante para cualquier comparación causal posterior: ¿tan parecidos son control y tratamiento entre sí en las variables de base?
-
+## 9. Standardized mean difference (SMD)
+ 
+It complements representativeness (sample vs. population) with **balance between groups** (control vs. treatment) — the relevant question for any later causal comparison: how similar are control and treatment to each other on the baseline variables?
+ 
+In a randomized design the expected SMD is zero: high values are a sign of sampling chance or of a problem upstream (for example, in data lineage or in how the draw was applied) and warrant a review.
+ 
 ```
-SMD = (media_tratamiento - media_control) / desvío_pooled
+SMD = (treatment_mean - control_mean) / pooled_SD
 ```
-
-con la fórmula exacta según el tipo de variable (`representativity/smd.py`, `SMDCalculator`):
-
-- **Continua / binaria**: Cohen's *d* con desvío pooled, `sqrt((var₁ + var₂) / 2)`.
-- **Categórica**: SMD por cada categoría vía codificación *dummy* (k-1 categorías, la última como referencia), resumido como el máximo `|SMD|` entre categorías — la convención estándar para reportar balance en variables nominales con más de dos niveles.
-
-**Igual que el resto del pipeline, el SMD no es un número puntual de una sola muestra: se calcula por réplica bootstrap y se resume con percentiles/IC** (`replica_smd` + `summarize_bootstrap_replicas`, mismo patrón que la sección 8). La interpretación de balance sobre el SMD promedio usa umbrales empíricos de uso habitual en la literatura de balance de covariables (reglas prácticas, no un test estadístico):
-
-| \|SMD promedio\| | Balance |
-|---|---|
-| < 0.10 | Excelente |
-| 0.10 – 0.25 | Aceptable |
-| > 0.25 | Desequilibrado |
-
-El pipeline registra una advertencia (sin interrumpir la ejecución) si alguna variable queda "desequilibrado" en promedio.
+ 
+with the exact formula depending on the variable type (`representativity/smd.py`, `SMDCalculator`):
+ 
+- **Continuous / binary**: Cohen's *d* with pooled standard deviation, `sqrt((var₁ + var₂) / 2)`.
+- **Categorical**: one SMD per category via *dummy* coding (k-1 categories, the last one as reference), summarized as the maximum `|SMD|` across categories — a common way to summarize balance for nominal variables with more than two levels. The sign of that value refers to the single category that produced it, so balance should be judged by magnitude.
+ 
+**As with the rest of the pipeline, the SMD is not a point value from a single sample: it is computed per bootstrap replica and summarized with percentiles/CI** (`replica_smd` + `summarize_bootstrap_replicas`, same pattern as section 8). The balance interpretation, applied to the mean SMD, uses empirical thresholds in common use in the covariate-balance literature (rules of thumb, not a statistical test):
+ 
+| \|mean SMD\| | Balance | Label in `smd_summary.xlsx` |
+|---|---|---|
+| < 0.10 | Excellent | `excelente` |
+| 0.10 – 0.25 | Acceptable | `aceptable` |
+| > 0.25 | Imbalanced | `desequilibrado` |
+ 
+The pipeline logs a warning (without interrupting execution) if any variable is "imbalanced" on average.
 
 ---
 
