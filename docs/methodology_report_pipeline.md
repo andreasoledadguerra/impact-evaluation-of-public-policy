@@ -135,13 +135,13 @@ The pipeline logs a warning (without interrupting execution) if any variable is 
 
 ---
 
-## 10. Selección de "mejor réplica" para reporte descriptivo
-
-De las `n_bootstrap` réplicas generadas, el pipeline identifica la réplica de control y la de tratamiento con **menor error de representatividad promedio frente a la población** (ranking por percentil promedio entre todas las variables, `_best_replica_index`) y las usa para los gráficos de distribución (sección 11) y como exportación de referencia (`best_control_sample.parquet` / `best_treatment_sample.parquet`).
-
-**Esto requiere una advertencia explícita, central para cualquier lectura científica del pipeline**: por construcción, estas no son muestras típicas. Son, de entre miles de candidatas, la que más se parece a la población — elegida a propósito por ese criterio. Van a lucir sistemáticamente *más* representativas que cualquier muestra real, SRS incluida. Su uso previsto es exclusivamente descriptivo/ilustrativo. **No deben usarse como insumo de una estimación de efecto causal** — para eso corresponde la distribución bootstrap completa (sección 7) o la SRS original (sección 6), que no tienen este sesgo de selección. El pipeline deja esta advertencia tanto en el código (`run_bootstrap`) como en cada gráfico exportado (pie de página).
-
-Adicionalmente, y solo a fines diagnósticos, el pipeline también identifica cuál habría sido la mejor réplica *por variable individual* (no la agregada) — útil para ver si el balance agregado está dominado por unas pocas variables, pero sin ningún efecto sobre qué muestra se grafica o exporta.
+## 10. Selection of the "best replica" for descriptive reporting
+ 
+Out of the `n_bootstrap` replicas generated, the pipeline identifies the control replica and the treatment replica with the **lowest average representativeness error against the population** (ranking by average percentile across all variables, `_best_replica_index`) and uses them for the distribution plots (section 12) and as a reference export (`best_control_sample.parquet` / `best_treatment_sample.parquet`).
+ 
+**This requires an explicit warning, central to any scientific reading of the pipeline**: by construction, these are not typical samples. They are, out of thousands of candidates, the one that most resembles the population — chosen on purpose by that criterion. They will systematically look *more* representative than any real sample, the SRS included. Their intended use is exclusively descriptive/illustrative. **They must not be used as input to a causal effect estimate** — for that, the full bootstrap distribution (section 7) or the original SRS (section 6) should be used, since they do not carry this selection bias. The pipeline leaves this warning both in the code (`run_bootstrap`) and in every exported plot (footer).
+ 
+Additionally, and for diagnostic purposes only, the pipeline also identifies which replica would have been best *for each individual variable* (not the aggregate) — useful to see whether the aggregate balance is dominated by a few variables, but with no effect on which sample is plotted or exported.
 
 ---
 
