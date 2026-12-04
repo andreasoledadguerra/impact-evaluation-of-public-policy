@@ -174,19 +174,20 @@ Per run, in `data/final/`:
 
 ---
 
-## 14. Limitaciones metodológicas y consideraciones abiertas
-
-Resumen consolidado de lo señalado en las secciones anteriores, para que quede en un solo lugar:
-
-1. **Identificación causal no verificada.** El diseño control/tratamiento depende de que el estado de adjudicación no esté correlacionado con no-observables relevantes (sección 2) — supuesto, no testeado por este pipeline.
-2. **Sesgo de selección en las muestras "mejores".** `best_control_sample`/`best_treatment_sample` están optimizadas por diseño para parecerse a la población; uso exclusivamente descriptivo (sección 10).
-3. **Inestabilidad del coeficiente de representatividad cerca de media poblacional ≈ 0** — afecta más a variables categóricas/binarias de baja prevalencia (sección 4).
-4. **Clasificación binaria-como-categórica** en dos de tres variables de `CAT_CONDITIONS`, sin la validación de consistencia Bernoulli que sí tienen las binarias explícitas (sección 4).
-5. **Variables de cola pesada** (`ingreso_anual_hogar`) resumidas con estadísticos sensibles a la asimetría (sección 4).
-6. **Dependencia de la calidad de `municipio` como clave de texto libre** — mitigada con normalización y chequeo de unicidad, pero la cobertura real de `base_municipios.xlsx` frente a los municipios presentes en los datos no está garantizada por el código (sección 3).
-7. **El bootstrap es condicional a la SRS ya extraída** — no reestima el error de muestreo de la extracción original de la SRS (sección 6).
-
-Ninguno de estos puntos es, individualmente, motivo para descartar el pipeline — son supuestos y decisiones de diseño que cualquier uso de sus resultados con fines de investigación o de política pública debería tener explícitos, no implícitos.
+## 14. Methodological limitations and open considerations
+ 
+A consolidated summary of what was pointed out in the previous sections, so that it is in one place:
+ 
+1. **Integrity of the draw not verified.** The validity of the control/treatment comparison rests on the draw having been applied as described in section 2; that happens upstream of the code and this pipeline does not test it (the SMD of section 9 only allows reviewing the resulting balance).
+2. **Selection bias in the "best" samples.** `best_control_sample`/`best_treatment_sample` are optimized by design to resemble the population; exclusively descriptive use (section 10).
+3. **Instability of the representativeness coefficient near a population mean ≈ 0** — it mostly affects low-prevalence categorical/binary variables (section 4).
+4. **Binary-as-categorical classification** in two of the three `CAT_CONDITIONS` variables, without the Bernoulli consistency validation that explicit binary variables have (section 4).
+5. **Heavy-tailed variables** (`ingreso_anual_hogar`) summarized with statistics that are sensitive to skewness (section 4).
+6. **Dependence on the quality of `municipio` as a free-text key** — mitigated with normalization and a uniqueness check, but the actual coverage of `base_municipios.xlsx` against the municipalities present in the data is not guaranteed by the code (section 3).
+7. **The bootstrap is conditional on the SRS already drawn** — it does not re-estimate the sampling error of the original SRS draw (section 6).
+ 
+None of these points is, on its own, a reason to discard the pipeline — they are assumptions and design decisions that any use of its results for research or public policy purposes should have explicit, not implicit.
+ 
 
 ---
 
