@@ -82,11 +82,11 @@ On this SRS, `SampleAnalysis`/`GroupSummary` compute standard descriptive statis
 
 ---
 
-## 7. Remuestreo bootstrap
-
-`BootstrapExperiment.run_bootstrap()` (`bootstrap/bootstrapping_experiment.py`) genera `n_bootstrap` réplicas (default 10.000; el propio código advierte si se baja de 1.000) mediante remuestreo con reemplazo de `srs_c`/`srs_t`, cada una con su propia semilla derivada de `numpy.random.SeedSequence(RANDOM_STATE)` — lo que hace cada réplica reproducible individualmente sin tener que rehacer todo el proceso desde cero (ver sección 13).
-
-Para cada réplica se calculan, por columna, las estadísticas correspondientes a su tipo (sección 4) y se acumulan en `BootstrapResults`, que al final resume la distribución completa (no solo un punto): percentiles e intervalo de confianza (95% por defecto) sobre las `n_bootstrap` réplicas, por media/desvío/varianza (continuas y binarias) o por proporción de cada categoría (categóricas).
+## 7.  Bootstrap resampling
+ 
+`BootstrapExperiment.run_bootstrap()` (`bootstrap/bootstrapping_experiment.py`) generates `n_bootstrap` replicas (default 10,000; the code itself warns if it is set below 1,000) by resampling `srs_c`/`srs_t` with replacement. Each replica has its own seed derived from `numpy.random.SeedSequence(RANDOM_STATE)`, which makes every replica individually reproducible without redoing the whole process (see section 11).
+ 
+For each replica, the statistics corresponding to each column's type (section 4) are computed and accumulated in `BootstrapResults`, which at the end summarizes the full distribution (not just a point): percentiles and a confidence interval (95% by default) over the `n_bootstrap` replicas, for mean/standard deviation/variance (continuous and binary variables) or for the proportion of each category (categorical variables).
 
 ---
 
