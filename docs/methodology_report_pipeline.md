@@ -162,15 +162,15 @@ The traceability artifacts are saved with a run timestamp (`run_id`) in a direct
 
 ---
 
-## 13. Artefactos exportados
-
-Por corrida, en `data/final/`:
-
-| Directorio | Contenido |
+## 13.Exported artifacts
+ 
+Per run, in `data/final/`:
+ 
+| Directory | Content |
 |---|---|
-| `tables/` | Resúmenes bootstrap (control/tratamiento), representatividad (SRS y bootstrap), SMD, estadística descriptiva SRS, mejores muestras (`.parquet`) — se limpia antes de cada corrida |
-| `distributions/` | Gráficos de distribución (`.png`) — se limpia antes de cada corrida |
-| `traceability/` | JSON de trazabilidad + resumen de réplicas ganadoras, con `run_id` — **no** se limpia, conserva historial entre corridas |
+| `tables/` | Bootstrap summaries (control/treatment), representativeness (SRS and bootstrap), SMD, SRS descriptive statistics, best samples (`.parquet`) — cleared before each run |
+| `distributions/` | Distribution plots (`.png`) — cleared before each run |
+| `traceability/` | Traceability JSON + summary of winning replicas, with `run_id` — **not** cleared, history is kept across runs |
 
 ---
 
