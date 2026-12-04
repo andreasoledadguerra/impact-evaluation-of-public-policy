@@ -69,10 +69,9 @@ Three methodological observations on this classification — not bugs, but desig
 
 `ProcessedDataframe` (`preprocessing.py`), tres pasos encadenados manualmente (no automáticos en `__init__`):
 
-1. **`concatenate_df()`** — linaje de datos, sección 3.
-2. **`filter_df()`** — conserva solo `etapa_inscripcion == 1` y `state` en {`solicitud_adjudicada`, `solicitud_elegible_rechazadas_por_excedente`}. Es este filtro el que define la población de análisis (personas de la etapa de inscripción 1 con solicitud adjudicada o elegible rechazada por excedente) y, junto con `randomization.py`, la partición control/tratamiento.
-3. **`calculate_age()`** — deriva `edad` a partir de `fecha_de_nacimiento` y `fecha_carga` (`dateutil.relativedelta`, en años completos). Fechas no parseables (`errors="coerce"`) devuelven `NA`.
-
+1. **`concatenate_df()`** — data lineage, section 3.
+2. **`filter_df()`** — keeps only `etapa_inscripcion == 1` and `state` in {`solicitud_adjudicada`, `solicitud_elegible_rechazadas_por_excedente`}. This filter defines the analysis population (people in registration stage 1 whose application was adjudicated or eligible but rejected for surplus) and, together with `randomization.py`, the control/treatment partition.
+3. **`calculate_age()`** — derives `edad` from `fecha_de_nacimiento` and `fecha_carga` (`dateutil.relativedelta`, in completed years). Unparseable dates (`errors="coerce"`) yield `NA`
 ---
 
 ## 6. Muestreo aleatorio simple (SRS) inicial
