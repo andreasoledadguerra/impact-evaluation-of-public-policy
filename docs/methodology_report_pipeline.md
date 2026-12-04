@@ -90,21 +90,21 @@ For each replica, the statistics corresponding to each column's type (section 4)
 
 ---
 
-## 8. Validación de representatividad
-
-`RepresentativenessCalculator` compara la media (o proporción) de cada variable en una muestra contra la población completa:
-
+## 8. Representativeness validation
+ 
+`RepresentativenessCalculator` compares the mean (or proportion) of each variable in a sample against the full population:
+ 
 ```
-error_relativo         = |media_muestra - media_población| / media_población
-coef_representatividad = 1 - error_relativo
+relative_error             = |sample_mean - population_mean| / population_mean
+representativeness_coef    = 1 - relative_error
 ```
-
-Un coeficiente cercano a 1 indica alta representatividad; puede ser negativo si el error relativo supera el 100% de la media de referencia (ver la advertencia de estabilidad en la sección 4). Se aplica en dos momentos:
-
-- **Sobre la SRS** (una evaluación puntual, antes del bootstrap).
-- **Sobre cada réplica bootstrap** (`evaluate_replica`), resumida después con el mismo esquema de percentiles/IC que el resto del pipeline (`summarize_bootstrap_replicas`).
-
-En ambos casos el pipeline registra una advertencia si encuentra coeficientes negativos, pero no interrumpe la ejecución — es un diagnóstico, no un gate.
+ 
+A coefficient close to 1 indicates high representativeness; it can be negative if the relative error exceeds 100% of the reference mean (see the stability warning in section 4). It is applied at two points:
+ 
+- **On the SRS** (a one-off evaluation, before the bootstrap).
+- **On each bootstrap replica** (`evaluate_replica`), later summarized with the same percentile/CI scheme as the rest of the pipeline (`summarize_bootstrap_replicas`).
+ 
+In both cases the pipeline logs a warning if it finds negative coefficients, but does not interrupt execution.
 
 ---
 
