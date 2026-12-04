@@ -1,4 +1,4 @@
-# Metodología del pipeline de evaluación de impacto de política pública
+# Methodology of the Public Policy Impact Evaluation Pipeline
 
 **From `main.py` to the results: design, assumptions and limitations**
 
@@ -8,7 +8,7 @@
 
 This document describes the statistical methodology implemented in the impact evaluation pipeline(`main.py` and the modules it orchestrates).It is intended as a reference for anyone who needs to evaluate, reproduce or extend the analysis. It covers, in the order the code executes them: data lineage, groupe assignment, sampling, bootstrap resampling, representativeness and balance checks, and the artifacts the pipeline produces.
 
-The pipeline prepares the impact evaluation of a public policy from two groups(control/treatment). It uses bootstrap resampling to characterize sampling variability and to validate the representativeness and balance of the samples against the source population. 
+The pipeline prepares the impact evaluation of a public policy from two groups(control/treatment). It uses bootstrap resampling to characterize sampling variability and to validate the representativeness and balance of the samples against the source population. It does not estimate the causal effect of the treatment: it is a pipeline for preparation, sampling and sample-quality diagnostics, and effect estimation is a separate, downstream analysis. The design is randomized: the credit was assigned by a random draw among eligible applicants(section 2).
 
 ---
 
@@ -35,7 +35,7 @@ Three sources combined in `preprocessing.py` (`ProcessedDataframe.concatenate_df
 
 **Two lineage ssumptions, made explicit and backed by code safeguards, not only by intent:**
 
-1. **`ficha_inscriptos` and `formularios_curso` donot share an ID column.** The combination is positional: row *i* of one file is assumed to be the same person as row *i* of the other.  (`len(df_2) == len(df_3)`, verificado antes del concat); si no coinciden, el pipeline se detiene en vez de producir un dataset desalineado en silencio.
+1. **`ficha_inscriptos` and`formularios_curso` donot share an ID column.** The combination is positional: row *i* of one file is assumed to be the same person as row *i* of the other.  (`len(df_2) == len(df_3)`, verificado antes del concat); si no coinciden, el pipeline se detiene en vez de producir un dataset desalineado en silencio.
 
 2. **La unión con `base_municipios` depende de la calidad de la clave `municipio` como texto libre.** Antes de mergear, la clave se normaliza (recorte de espacios, minúsculas) en ambos lados, y se verifica que sea única en `base_municipios` — una clave duplicada ahí multiplicaría personas en el dataset final, y una clave no normalizada dejaría `conurbano_interior` en `NaN` para cualquier variación de escritura del nombre del municipio. Ambos chequeos fallan de forma explícita (`ValueError`) en vez de producir un dataset corrupto sin avisar.
 
